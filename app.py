@@ -72,6 +72,13 @@ def verify(text, items):
 def home():
     return send_from_directory(".", "index.html")
 
+@app.get("/favicon.svg")
+def favicon():
+    return send_from_directory(
+        ".", "favicon.svg",
+        mimetype="image/svg+xml"
+    )
+
 
 @app.post("/api/analyse")
 def analyse():
