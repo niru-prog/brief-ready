@@ -1,83 +1,168 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BriefReady</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady | Project Clarity Workspace</title>
 <style>
-:root{--ink:#1b2a41;--mut:#5b6675;--line:#d5dbe3;--bg:#f4f6f9;--ok:#dff3e6;--okb:#2f8f5b;--un:#fff0cf;--unb:#c28a00;--mi:#fbe0e0;--mib:#c0392b}
+:root {
+  --ink:#17243a;--mut:#68778c;--line:#e3e9f1;--bg:#f3f6fb;
+  --accent:#4169a1;--accent-dark:#2e507f;
+  --ok:#e9f6ee;--okb:#39845b;--un:#fff5e5;--unb:#c18a32;
+  --mi:#fff0ef;--mib:#c65d59;
+}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 8px}
-.sub{color:var(--mut);margin:2px 0 6px}.note{font-size:13px;color:var(--mut);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px}
-textarea{width:100%;min-height:180px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;resize:vertical;color:var(--ink)}
-button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-button.p{background:var(--ink);color:#fff}button:focus-visible,textarea:focus-visible{outline:3px solid #6aa9ff;outline-offset:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-#orig{white-space:pre-wrap;min-height:120px;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fafbfc}
-mark{padding:0 2px;border-radius:3px;color:inherit}mark.ok{background:var(--ok);border-bottom:2px solid var(--okb)}mark.vg{background:var(--un);border-bottom:2px solid var(--unb)}
-.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}#bar{height:100%;background:var(--okb);width:0}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:900px){.cols{grid-template-columns:1fr}}
-.c{border-left:4px solid;border-radius:4px;padding:6px 10px;margin:8px 0;font-size:14px}
-.Confirmed .c{background:var(--ok);border-color:var(--okb)}.Unclear .c{background:var(--un);border-color:var(--unb)}.Missing .c{background:var(--mi);border-color:var(--mib)}
-.q{font-style:italic;color:var(--mut)}.r{font-size:13px}
-.out textarea{min-height:230px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
-#src{font-size:13px;color:var(--mut)}.risk .c{background:var(--un);border-color:var(--unb)}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.65;color:var(--ink);background:var(--bg)}
+.app-header{min-height:76px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-bottom:1px solid var(--line)}
+.app-brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:white;font-size:21px;font-weight:800}
+.app-brand strong{display:block;font-size:19px;line-height:1.3}
+.app-brand small{display:block;color:var(--mut);font-size:12px}
+.header-status{padding:6px 13px;border:1px solid #dcebe1;border-radius:30px;background:#f0f8f2;color:#39845b;font-size:12px;font-weight:650}
+main{max-width:1280px;margin:auto;padding:42px 30px 75px}
+.hero{margin-bottom:34px}
+.section-label{margin:27px 0 14px;color:#54749e;font-size:11px;font-weight:750;letter-spacing:1.3px}
+.hero .section-label{margin-top:0}
+h1{max-width:780px;font-size:38px;font-weight:760;letter-spacing:-1.2px;line-height:1.2;margin:0 0 12px}
+h1::after{content:"";display:block;width:48px;height:4px;margin-top:15px;border-radius:10px;background:var(--accent)}
+h2{font-size:18px;font-weight:700;letter-spacing:-.3px;margin:0 0 8px}
+.sub{color:#586a82;margin:12px 0 7px;font-size:17px;max-width:850px}
+.note{font-size:12px;color:var(--mut);margin:10px 0 0;max-width:900px}
+.workspace-grid,.output-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.dashboard-card,.readiness-card,.review-card,.risk-card,.output-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px;margin-bottom:20px;box-shadow:0 5px 22px rgba(34,55,85,.045)}
+.card-description{margin:0 0 17px;color:var(--mut);font-size:13px;line-height:1.6}
+textarea{display:block;width:100%;min-height:190px;padding:15px 16px;font:inherit;font-size:14px;line-height:1.7;color:var(--ink);background:#fbfcfe;border:1px solid #dce4ee;border-radius:10px;resize:vertical;transition:border-color .2s,box-shadow .2s}
+textarea::placeholder{color:#9aa8b9}
+textarea:focus{outline:none;background:#fff;border-color:#6d91c2;box-shadow:0 0 0 4px rgba(65,105,161,.10)}
+button{font:inherit;font-size:14px;font-weight:650;padding:10px 17px;border-radius:8px;border:1px solid #d9e1eb;background:#fff;color:#263951;cursor:pointer;transition:all .18s ease}
+button:hover{background:#edf3fa;border-color:#b8c9df;transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.p{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 8px rgba(65,105,161,.18)}
+button.p:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+button:focus-visible{outline:3px solid #a9c5e8;outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+#orig{white-space:pre-wrap;min-height:190px;border:1px solid var(--line);border-radius:10px;padding:15px;background:#f8fafd;font-size:14px;line-height:1.8}
+mark{padding:2px 4px;border-radius:4px;color:inherit}
+mark.ok{background:#dff2e6;border-bottom:2px solid var(--okb)}
+mark.vg{background:#fff0d4;border-bottom:2px solid var(--unb)}
+.readiness-card{background:linear-gradient(135deg,#fff,#f6f9fd)}
+.readiness-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.meter{height:9px;background:#e8edf3;border-radius:20px;overflow:hidden;margin:14px 0}
+#bar{height:100%;background:linear-gradient(90deg,#4a9a70,#39845b);width:0;border-radius:20px;transition:width .35s ease}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:18px}
+.c{border-left:4px solid;border-radius:8px;padding:13px 14px;margin:10px 0;font-size:14px;line-height:1.65}
+.Confirmed .c{background:var(--ok);border-color:var(--okb)}
+.Unclear .c{background:var(--un);border-color:var(--unb)}
+.Missing .c{background:var(--mi);border-color:var(--mib)}
+.q{font-style:italic;color:#65758a}
+.r{font-size:13px;color:var(--mut)}
+.risk-card{border-left:4px solid var(--unb)}
+.risk .c{background:var(--un);border-color:var(--unb)}
+.output-card textarea{min-height:250px;font-family:"SFMono-Regular",Consolas,monospace;font-size:13px;background:#fbfcfe}
+#src{font-size:13px;color:var(--mut)}
 #res{display:none}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.workspace-grid,.output-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+.app-header{padding:12px 16px}.header-status{font-size:10px;padding:6px 9px}
+main{padding:28px 15px 45px}h1{font-size:29px}.sub{font-size:15px}
+.dashboard-card,.readiness-card,.review-card,.risk-card,.output-card{padding:17px;border-radius:11px}
+.row button{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
-<main>
-<h1>BriefReady</h1>
-<p class="sub">Paste a client's project request and get a draft brief that separates what is confirmed from what still needs an answer.</p>
-<p class="note">The keyword check runs in your browser. The AI check sends your pasted text to an AI service, and this site does not store it. Please remove private client details before pasting.</p>
+<header class="app-header">
+  <div class="app-brand">
+    <div class="brand-icon">B</div>
+    <div><strong>BriefReady</strong><small>Project clarity workspace</small></div>
+  </div>
+  <div class="header-status">● Workspace ready</div>
+</header>
 
-<div class="grid">
- <section class="card">
-  <h2>Paste the client's request</h2>
-  <textarea id="inp" placeholder="Paste the request here, for example: Build a modern website quickly"></textarea>
-  <div class="row"><button class="p" id="go">Review request</button><button id="smp">Try a sample</button><button id="clr">Clear</button></div>
- </section>
- <section class="card">
-  <h2>Original request, marked up</h2>
-  <div id="orig">The original wording appears here after you review a request. Green marks a confirmed detail, amber marks vague wording.</div>
- </section>
+<main>
+<section class="hero">
+  <div class="section-label">CLIENT REQUIREMENT ANALYSIS</div>
+  <h1>Turn project requests into clear briefs.</h1>
+  <p class="sub">Understand what's confirmed, identify what's unclear, and prepare the right questions before starting a project.</p>
+  <p class="note">The keyword check runs in your browser. The AI check sends your pasted text to an AI service. Please remove private client details before pasting.</p>
+</section>
+
+<div class="section-label">01 — REQUEST WORKSPACE</div>
+<div class="workspace-grid">
+  <section class="dashboard-card">
+    <h2>Client project request</h2>
+    <p class="card-description">Paste the original message you received from your client.</p>
+    <textarea id="inp" placeholder="Paste the client's project request here..."></textarea>
+    <div class="row">
+      <button class="p" id="go">Review request →</button>
+      <button id="smp">Try a sample</button>
+      <button id="clr">Clear</button>
+    </div>
+  </section>
+  <section class="dashboard-card">
+    <h2>Original request</h2>
+    <p class="card-description">Important phrases will be highlighted after analysis.</p>
+    <div id="orig">Your marked-up request will appear here after analysis.</div>
+    <p class="card-description" style="margin-top:14px">
+      <mark class="ok">Green: confirmed</mark> &nbsp;
+      <mark class="vg">Amber: needs clarification</mark>
+    </p>
+  </section>
 </div>
 
 <div id="res">
- <section class="card">
-  <h2>Readiness</h2>
-  <div id="rtxt"></div><div class="meter"><div id="bar"></div></div><div id="src" role="status"></div>
- </section>
- <section class="card">
-  <h2>Review</h2>
-  <div class="cols">
-   <div class="Confirmed"><b>Confirmed</b><div id="fC"></div></div>
-   <div class="Unclear"><b>Unclear</b><div id="fU"></div></div>
-   <div class="Missing"><b>Missing</b><div id="fM"></div></div>
+  <div class="section-label" style="margin-top:30px">02 — ANALYSIS OVERVIEW</div>
+  <section class="readiness-card">
+    <div class="readiness-top"><h2>Project readiness</h2><div id="rtxt"></div></div>
+    <div class="meter"><div id="bar"></div></div>
+    <div id="src" role="status"></div>
+  </section>
+  <div class="section-label">03 — REQUIREMENT BREAKDOWN</div>
+  <section class="review-card">
+    <h2>Requirement review</h2>
+    <div class="cols">
+      <div class="Confirmed"><b>✓ Confirmed</b><div id="fC"></div></div>
+      <div class="Unclear"><b>! Unclear</b><div id="fU"></div></div>
+      <div class="Missing"><b>+ Missing</b><div id="fM"></div></div>
+    </div>
+  </section>
+  <section class="risk-card risk">
+    <h2>Scope risks & conflicts</h2>
+    <p class="card-description">Potentially open-ended commitments and conflicting requirements in the request.</p>
+    <div id="risk"></div>
+  </section>
+  <div class="section-label">04 — PROJECT OUTPUTS</div>
+  <div class="output-grid">
+    <section class="output-card">
+      <h2>Draft project brief</h2>
+      <p class="card-description">Review and edit your generated project summary.</p>
+      <textarea id="brief"></textarea>
+      <div class="row"><button data-c="brief">Copy brief</button></div>
+    </section>
+    <section class="output-card">
+      <h2>Deliverables checklist</h2>
+      <p class="card-description">Review the deliverables and decisions that need attention.</p>
+      <textarea id="check"></textarea>
+      <div class="row"><button data-c="check">Copy checklist</button></div>
+    </section>
   </div>
- </section>
- <section class="card risk"><h2>Scope risks</h2><div id="risk"></div></section>
- <div class="grid out">
-  <section class="card"><h2>Draft brief (editable)</h2><textarea id="brief"></textarea><div class="row"><button data-c="brief">Copy brief</button></div></section>
-  <section class="card"><h2>Deliverables checklist (editable)</h2><textarea id="check"></textarea><div class="row"><button data-c="check">Copy checklist</button></div></section>
- </div>
- <section class="card out"><h2>Questions for the client, most important first (editable)</h2><textarea id="ques"></textarea><div class="row"><button data-c="ques">Copy questions</button><span id="msg" role="status"></span></div></section>
+  <section class="output-card" style="margin-top:20px">
+    <h2>Questions for the client</h2>
+    <p class="card-description">Clarification questions arranged by importance.</p>
+    <textarea id="ques"></textarea>
+    <div class="row"><button data-c="ques">Copy questions</button><span id="msg" role="status"></span></div>
+  </section>
 </div>
 </main>
+
 <script>
-//CORE
 const V={
 "modern":["Style is subjective.","What does 'modern' mean to you? Can you share 2-3 example sites you like?"],
 "simple":["Could mean few pages, few features or minimal design.","What does 'simple' mean here: fewer pages, fewer features, or a plain look?"],
 "clean":["Style is subjective.","Can you share an example of a 'clean' design you like?"],
 "minimal":["Style is subjective.","What should be left out to keep it 'minimal'?"],
-"nice":["Not measurable.","What would make the result 'nice' for you? Any examples?"],
+"nice":["Not measurable.","What would make the result 'nice' for you?"],
 "good":["Not measurable.","What does 'good' mean here, and how will you judge it?"],
 "professional":["Style is subjective.","Which brands or sites look 'professional' to you?"],
 "beautiful":["Style is subjective.","Can you share examples of designs you find beautiful?"],
@@ -99,106 +184,430 @@ const V={
 "soon":["No date given.","What is the exact deadline (a date)?"],
 "urgent":["No date given.","What is the exact deadline (a date)?"],
 "fast":["No date given.","What is the exact deadline (a date)?"],
-"as soon as possible":["No date given.","What is the exact deadline (a date)?"]};
+"as soon as possible":["No date given.","What is the exact deadline (a date)?"]
+};
 const TIME=new Set(["asap","quickly","soon","urgent","fast","as soon as possible"]);
 const vRe=new RegExp("\\b("+Object.keys(V).sort((a,b)=>b.length-a.length).join("|")+")(?![\\w-])","gi");
 const KEYS=["Deliverable","Pages","Feature","Deadline","Budget","Content","Revisions","Definition of done","Hosting"];
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const find=(re,t)=>[...t.matchAll(re)].map(m=>({q:m[0],i:m.index}));
-const RISK={"unlimited revisions":"No limit on revisions means open-ended work.","unlimited":"Anything unlimited has no end point.","etc":"Open-ended list; the scope can keep growing.","and so on":"Open-ended list; the scope can keep growing.","and more":"Unnamed extras can grow the scope.","maybe also":"Extra work being added informally.","anything else":"No limit on what 'else' includes.","just a small":"Small-sounding requests often grow.","just a quick":"Quick-sounding requests often grow.","like uber":"Copying a large product is a huge scope; ask which parts exactly.","like amazon":"Copying a large product is a huge scope; ask which parts exactly."};
+
+const RISK={
+"unlimited revisions":"No limit on revisions means open-ended work.",
+"unlimited":"Anything unlimited has no end point.",
+"etc":"Open-ended list; the scope can keep growing.",
+"and so on":"Open-ended list; the scope can keep growing.",
+"and more":"Unnamed extras can grow the scope.",
+"maybe also":"Extra work being added informally.",
+"anything else":"No limit on what 'else' includes.",
+"just a small":"Small-sounding requests often grow.",
+"just a quick":"Quick-sounding requests often grow.",
+"like uber":"Copying a large product is a huge scope; ask which parts exactly.",
+"like amazon":"Copying a large product is a huge scope; ask which parts exactly."
+};
 const rRe=new RegExp("\\b("+Object.keys(RISK).sort((a,b)=>b.length-a.length).join("|")+")(?![\\w-])","gi");
-function riskFlags(t){const s=new Set();return find(rRe,t).filter(m=>!s.has(m.q.toLowerCase())&&s.add(m.q.toLowerCase())).map(m=>({q:m.q,reason:RISK[m.q.toLowerCase()]}))}
+
+function riskFlags(t){
+ const s=new Set();
+ return find(rRe,t).filter(m=>!s.has(m.q.toLowerCase())&&s.add(m.q.toLowerCase()))
+ .map(m=>({q:m.q,reason:RISK[m.q.toLowerCase()]}));
+}
+
+/* ADVANCED REQUIREMENT VALIDATION */
+function conflictFlags(t){
+ const conflicts=[];
+ const lower=t.toLowerCase();
+
+ function add(name,positive,negative){
+  if(positive&&negative){
+   conflicts.push({
+    q:positive+" / "+negative,
+    reason:"The request contains opposing instructions about "+name+". Ask the client to confirm which requirement should apply."
+   });
+  }
+ }
+
+ function matchAny(patterns){
+  for(const p of patterns){
+   const m=t.match(p);
+   if(m)return m[0];
+  }
+  return null;
+ }
+
+ // Page count conflicts
+ const words={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+ const countMatches=[...t.matchAll(/\b(?:exactly\s+)?(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+pages?\b/gi)];
+ const counts=countMatches.map(m=>({
+  value:Number(m[1])||words[m[1].toLowerCase()],
+  quote:m[0]
+ }));
+ const uniqueCounts=[...new Set(counts.map(x=>x.value))];
+
+ if(uniqueCounts.length>1){
+  conflicts.push({
+   q:counts.map(x=>x.quote).join(" / "),
+   reason:"Different page counts are specified: "+uniqueCounts.join(" and ")+". Confirm the correct number."
+  });
+ }
+
+ // Page count versus named page list
+ if(counts.length){
+  const pageNames=["home","about","services","contact","blog","portfolio","pricing","faq"];
+  const pageListRe=new RegExp("\\b(?:include|including|with|pages?\\s*(?:are|:))\\s+((?:"+pageNames.join("|")+")\\b(?:\\s*(?:,|and|&)\\s*(?:"+pageNames.join("|")+"))*)","i");
+  const lm=t.match(pageListRe);
+  if(lm){
+   const names=lm[1].match(new RegExp("\\b(?:"+pageNames.join("|")+")\\b","gi"))||[];
+   const unique=[...new Set(names.map(x=>x.toLowerCase()))];
+   const expected=counts[counts.length-1].value;
+   if(unique.length!==expected){
+    conflicts.push({
+     q:counts[counts.length-1].quote+" / "+lm[1],
+     reason:"The request states "+expected+" pages but names "+unique.length+" different pages. Confirm the final page list."
+    });
+   }
+  }
+ }
+
+ // Feature contradictions: recognise both "must not include X"
+ // and "X should not be enabled/required" sentence structures.
+ const featureRules=[
+  {
+   name:"online ordering",
+   positive:[
+    /\b(?:must|should|need to|needs to|have to)\s+(?:include|offer|support|enable|allow|provide)\b[^.!?\n]{0,100}\b(?:online ordering|online orders|place orders online)\b/i,
+    /\b(?:online ordering|online orders)\s+(?:is|are)\s+(?:required|mandatory|enabled)\b/i,
+    /\b(?:customers|users)\s+(?:can|must|should)\s+place orders online\b/i,
+    /\binclude\s+(?:online )?ordering\b/i
+   ],
+   negative:[
+    /\b(?:must|should|do|does)\s+not\s+(?:include|offer|support|enable|allow|provide)\b[^.!?\n]{0,100}\b(?:online ordering|online orders|place orders online)\b/i,
+    /\b(?:online ordering|online orders)\s+(?:should|must|need to|needs to)\s+not\s+be\s+(?:enabled|required|included|supported|offered)\b/i,
+    /\bno online ordering\b/i,
+    /\b(?:online ordering|online orders)\s+(?:is|are)\s+(?:not allowed|prohibited|forbidden|disabled|not required)\b/i,
+    /\bwithout online ordering\b/i
+   ]
+  },
+  {
+   name:"login",
+   positive:[
+    /\b(?:must|should|need to|needs to|have to)\s+(?:include|require|add|implement)\b[^.!?\n]{0,100}\b(?:login|log in|sign in|authentication)\b/i,
+    /\b(?:login|sign in|authentication)\s+(?:is\s+)?(?:required|mandatory|necessary)\b/i,
+    /\busers?\s+(?:must|need to|have to)\s+log in\b/i,
+    /\brequire(?:s)?\s+(?:users?\s+to\s+)?(?:log in|login|sign in)\b/i
+   ],
+   negative:[
+    /\b(?:must|should|do|does)\s+not\s+(?:require|include|need|force)\b[^.!?\n]{0,100}\b(?:login|log in|sign in|authentication|users?)\b/i,
+    /\b(?:cannot|can't|mustn't|shouldn't)\s+(?:require|include|need|force)\b[^.!?\n]{0,100}\b(?:login|log in|sign in|authentication)\b/i,
+    /\bno login\b/i,
+    /\bwithout (?:a )?(?:login|logging in|signing in)\b/i,
+    /\b(?:login|sign in|authentication)\s+(?:is\s+)?(?:not required|not needed|not allowed|unnecessary|disabled)\b/i,
+    /\busers?\s+(?:do not|don't|need not|should not|must not)\s+log in\b/i
+   ]
+  },
+  {
+   name:"registration",
+   positive:[
+    /\b(?:must|should|need to|needs to|have to)\s+(?:include|require|add|enable)\b[^.!?\n]{0,100}\b(?:registration|sign[- ]?up|create an account)\b/i,
+    /\b(?:registration|sign[- ]?up)\s+(?:is\s+)?(?:required|mandatory|enabled)\b/i,
+    /\busers?\s+must\s+register\b/i,
+    /\busers?\s+(?:must|need to|have to)\s+create an account\b/i
+   ],
+   negative:[
+    /\b(?:must|should|do|does)\s+not\s+(?:require|include|need|enable)\b[^.!?\n]{0,100}\b(?:registration|sign[- ]?up|account creation)\b/i,
+    /\bno registration\b/i,
+    /\bwithout (?:registering|registration|signing up)\b/i,
+    /\b(?:registration|sign[- ]?up)\s+(?:is\s+)?(?:not required|not needed|disabled|not allowed|unnecessary)\b/i,
+    /\b(?:registration|sign[- ]?up)\s+(?:should|must|need to|needs to)\s+not\s+be\s+(?:required|enabled|included|mandatory)\b/i,
+    /\busers?\s+(?:do not|don't|need not|should not|must not)\s+register\b/i
+   ]
+  },
+  {
+   name:"online payments",
+   positive:[
+    /\b(?:must|should|need to|needs to|have to)\s+(?:include|support|enable|accept|offer)\b[^.!?\n]{0,100}\b(?:online payments?|payment gateway|online transactions?)\b/i,
+    /\b(?:online payments?|payment gateway)\s+(?:is|are)\s+(?:required|mandatory|enabled)\b/i,
+    /\baccept online payments?\b/i,
+    /\busers?\s+(?:can|must|should)\s+pay online\b/i
+   ],
+   negative:[
+    /\b(?:must|should|do|does)\s+not\s+(?:accept|include|support|enable|require|offer)\b[^.!?\n]{0,100}\b(?:online payments?|payment gateway|online transactions?)\b/i,
+    /\b(?:online payments?|payment gateway|online transactions?)\s+(?:should|must|need to|needs to)\s+not\s+be\s+(?:enabled|required|included|supported|accepted)\b/i,
+    /\bno online payments?\b/i,
+    /\b(?:online payments?|payment gateway)\s+(?:is|are)\s+(?:not allowed|prohibited|disabled|not needed|not required)\b/i,
+    /\bwithout online payments?\b/i,
+    /\busers?\s+(?:cannot|can't|must not|should not)\s+pay online\b/i
+   ]
+  },
+  {
+   name:"booking",
+   positive:[
+    /\b(?:must|should|need to|needs to|have to)\s+(?:include|support|enable|offer|allow)\b[^.!?\n]{0,100}\b(?:booking|appointments?|reservations?)\b/i,
+    /\b(?:booking|appointments?|reservations?)\s+(?:is|are)\s+(?:required|mandatory|enabled)\b/i,
+    /\busers?\s+(?:can|must|should)\s+book\b/i,
+    /\b(?:customers|users?)\s+(?:must|should|need to|have to)\s+be able to\s+(?:book|schedule|make)\b[^.!?\n]{0,60}\b(?:appointments?|reservations?|bookings?)\b/i,
+    /\b(?:customers|users?)\s+can\s+book\s+(?:appointments?|reservations?)\b/i
+   ],
+   negative:[
+    /\b(?:must|should|do|does)\s+not\s+(?:include|support|enable|offer|allow|provide)\b[^.!?\n]{0,100}\b(?:booking|appointments?|reservations?)\b/i,
+    /\b(?:booking|appointments?|reservations?)\s+(?:should|must|need to|needs to)\s+not\s+be\s+(?:enabled|required|included|supported|offered)\b/i,
+    /\bno (?:online )?(?:booking|appointments?|reservations?)\b/i,
+    /\b(?:booking|appointments?|reservations?)\s+(?:is|are)\s+(?:not available|not allowed|prohibited|disabled|not required)\b/i,
+    /\bwithout (?:online )?(?:booking|appointments?|reservations?)\b/i
+   ]
+  }
+ ];
+
+ featureRules.forEach(f=>{
+  add(f.name,matchAny(f.positive),matchAny(f.negative));
+ });
+
+ // Deadline conflicts: identify different explicit calendar dates.
+ const datePatterns=[
+  /\b(?:by|before|on|until|deadline(?:\s+is)?|due(?:\s+on)?)\s+(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+\d{1,2}(?:st|nd|rd|th)?)?(?:,?\s+20\d{2})?/gi,
+  /\b(?:by|before|on|until|deadline(?:\s+is)?|due(?:\s+on)?)\s+\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b/gi
+ ];
+ const dates=[];
+ datePatterns.forEach(p=>[...t.matchAll(p)].forEach(m=>dates.push(m[0])));
+ const distinctDates=[...new Set(dates.map(x=>x.toLowerCase().replace(/\s+/g," ").trim()))];
+ if(distinctDates.length>1){
+  conflicts.push({
+   q:dates.join(" / "),
+   reason:"The request may contain more than one delivery date. Confirm the final deadline and whether the dates refer to different milestones."
+  });
+ }
+
+ // Budget conflicts
+ const moneyRe=/(?:₹|rs\.?|inr|\$|usd|€)\s?\d[\d,]*(?:\.\d+)?\s*k?|\b\d[\d,]*(?:\.\d+)?\s?(?:rupees|dollars|usd|inr)\b/gi;
+ const money=[...t.matchAll(moneyRe)].map(m=>m[0]);
+ const normalMoney=money.map(x=>x.toLowerCase().replace(/[\s,]/g,""));
+ if(new Set(normalMoney).size>1){
+  conflicts.push({
+   q:money.join(" / "),
+   reason:"The request mentions different budget amounts. Confirm the total project budget and whether any amount refers to a separate milestone or expense."
+  });
+ }
+
+ // Technology conflicts
+ const techGroups=[
+  {name:"frontend framework",terms:["react","angular","vue","svelte"]},
+  {name:"backend framework",terms:["django","flask","laravel","spring boot","express"]},
+  {name:"website platform",terms:["wordpress","shopify","wix","squarespace","webflow"]}
+ ];
+ techGroups.forEach(group=>{
+  const found=group.terms.filter(term=>new RegExp("\\b"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(t));
+  if(found.length>1){
+   conflicts.push({
+    q:found.join(" / "),
+    reason:"The request mentions multiple options for the "+group.name+". These may be compatible in some setups, but the intended technology choice should be confirmed."
+   });
+  }
+ });
+
+ // Included versus excluded deliverables.
+ // Match optional articles and common negative phrasing.
+ const deliverables=[
+  "blog","contact form","gallery","chat","newsletter","admin panel",
+  "dashboard","payment gateway","booking system","online store",
+  "login","registration","search"
+ ];
+ deliverables.forEach(item=>{
+  const safe=item.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const yesPatterns=[
+   new RegExp("\\b(?:include|includes|including|with|must have|should have|add|provide)\\b[^.!?\\n]{0,70}\\b"+safe+"\\b","i"),
+   new RegExp("\\b"+safe+"\\s+(?:must|should|needs to|has to)\\s+be\\s+(?:included|required|available)\\b","i")
+  ];
+  const noPatterns=[
+   new RegExp("\\b(?:do not|don't|must not|should not)\\s+(?:include|add|provide|have)\\b[^.!?\\n]{0,70}\\b"+safe+"\\b","i"),
+   new RegExp("\\b(?:exclude|without|no)\\b[^.!?\\n]{0,70}\\b"+safe+"\\b","i"),
+   new RegExp("\\b"+safe+"\\s+(?:should|must|needs to|has to)\\s+not\\s+be\\s+(?:included|required|available)\\b","i")
+  ];
+  add(item,matchAny(yesPatterns),matchAny(noPatterns));
+ });
+
+ // Conflicting revision limits
+ const revisionMatches=[...t.matchAll(/\b(\d+|one|two|three|four|five)\s+(?:rounds?\s+of\s+)?revisions?\b/gi)];
+ const revisionNumbers=revisionMatches.map(m=>Number(m[1])||words[m[1].toLowerCase()]);
+ if(new Set(revisionNumbers).size>1){
+  conflicts.push({
+   q:revisionMatches.map(m=>m[0]).join(" / "),
+   reason:"Different revision limits are specified. Confirm the number of included revision rounds."
+  });
+ }
+
+ // Remove duplicate warnings without hiding different conflict types.
+ const seen=new Set();
+ return conflicts.filter(c=>{
+  const key=c.q.toLowerCase()+"|"+c.reason.toLowerCase();
+  if(seen.has(key))return false;
+  seen.add(key);
+  return true;
+ });
+}
+
 function fromAI(t,d){
  const P={deliverable:"Deliverable",pages:"Pages",features:"Feature",technology:"Technology",deadline:"Deadline",budget:"Budget",content:"Content",revisions:"Revisions",done:"Definition of done",hosting:"Hosting"};
- const items=[],ranges=[],qs=[],risks=riskFlags(t);
- d.items.forEach(x=>{let item=x.item||x.key||"Item";if(x.label==="Confirmed"&&P[x.key])item=P[x.key]+": "+item;
+ const items=[],ranges=[],qs=[],risks=riskFlags(t).concat(conflictFlags(t));
+ (d.items||[]).forEach(x=>{
+  let item=x.item||x.key||"Item";
+  if(x.label==="Confirmed"&&P[x.key])item=P[x.key]+": "+item;
   items.push({label:x.label,item,q:x.quote||null,reason:x.reason||(x.label==="Missing"?"The request does not settle this.":null)});
   if(x.quote&&x.index>=0)ranges.push([x.index,x.index+x.quote.length,x.label==="Confirmed"?"ok":"vg"]);
   if(x.label!=="Confirmed"&&x.question)qs.push([String(x.priority||2),x.question]);
-  if(x.risk&&x.quote&&!risks.some(r=>r.q.toLowerCase()===x.quote.toLowerCase()))risks.push({q:x.quote,reason:x.reason||"Risky wording."})});
- return{items,ranges,qs,risks}}
+  if(x.risk&&x.quote&&!risks.some(r=>r.q.toLowerCase()===x.quote.toLowerCase()))risks.push({q:x.quote,reason:x.reason||"Risky wording."});
+ });
+ return{items,ranges,qs,risks};
+}
+
 function analyse(t){
  const items=[],ranges=[],qs=[],seen=new Set();
- const ok=(item,q,i)=>{ranges.push([i,i+q.length,"ok"]);const k=item.toLowerCase();if(seen.has(k))return;seen.add(k);items.push({label:"Confirmed",item,q})};
- const miss=(item,question,pri)=>{items.push({label:"Missing",item,reason:"The request does not settle this."});qs.push([pri,question])};
+ const ok=(item,q,i)=>{
+  ranges.push([i,i+q.length,"ok"]);
+  const k=item.toLowerCase();
+  if(seen.has(k))return;
+  seen.add(k);
+  items.push({label:"Confirmed",item,q});
+ };
+ const miss=(item,question,pri)=>{
+  items.push({label:"Missing",item,reason:"The request does not settle this."});
+  qs.push([pri,question]);
+ };
+
  const D=find(/\b(web ?site|landing page|web app|mobile app|app|(?<!(?:provide|send|share|supply)\s+(?:the\s+|my\s+|our\s+)?)logo|branding|video|poster|dashboard|online store|e-?commerce|blog|portfolio|chatbot)\b/gi,t);
  D.forEach(m=>ok("Deliverable: "+m.q.toLowerCase(),m.q,m.i));
  const isWeb=D.some(m=>/site|page|web app|store|commerce|blog|portfolio/i.test(m.q));
  const PG=find(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -]pages?\b/gi,t);
  PG.forEach(m=>ok("Pages: "+m.q,m.q,m.i));
  if(!PG.length&&isWeb)miss("Number and names of pages","How many pages do you need, and which ones?","1");
+
  const F=find(/\b(login|sign-?up|payments?|checkout|cart|online ordering|contact form|booking|search|admin panel|chat|newsletter|gallery|dark mode|responsive|mobile-friendly|seo|analytics|multi-?language|cms|reviews|notifications)\b/gi,t);
  F.forEach(m=>ok("Feature: "+m.q.toLowerCase(),m.q,m.i));
  if(!F.length&&D.length)miss("Features: what it must do","What are the main things it must do?","1");
- find(/\b(wordpress|shopify|react|wix|squarespace|figma|html|php|python|flutter|android|ios|webflow|next\.?js|django)\b/gi,t).forEach(m=>ok("Technology: "+m.q,m.q,m.i));
+
+ find(/\b(wordpress|shopify|react|wix|squarespace|figma|html|php|python|flutter|android|ios|webflow|next\.?js|django|flask|angular|vue|svelte|laravel|express)\b/gi,t).forEach(m=>ok("Technology: "+m.q,m.q,m.i));
+
  const VG=find(vRe,t),vs=new Set();
- VG.forEach(m=>{const k=m.q.toLowerCase();ranges.push([m.i,m.i+m.q.length,"vg"]);if(vs.has(k))return;vs.add(k);
-  items.push({label:"Unclear",item:'Vague wording: "'+k+'"',q:m.q,reason:V[k][0]});qs.push([TIME.has(k)?"1":"2",V[k][1]])});
+ VG.forEach(m=>{
+  const k=m.q.toLowerCase();
+  ranges.push([m.i,m.i+m.q.length,"vg"]);
+  if(vs.has(k))return;
+  vs.add(k);
+  items.push({label:"Unclear",item:'Vague wording: "'+k+'"',q:m.q,reason:V[k][0]});
+  qs.push([TIME.has(k)?"1":"2",V[k][1]]);
+ });
+
  const DL=find(/\b(?:by|before|on|until|within|in)\s+(?:\d+\s+(?:days?|weeks?|months?)|(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+\d{1,2}(?:st|nd|rd|th)?)?|\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?|next\s+\w+|(?:mon|tues|wednes|thurs|fri|satur|sun)day)/gi,t);
  DL.forEach(m=>ok("Deadline: "+m.q,m.q,m.i));
  if(!DL.length&&!VG.some(m=>TIME.has(m.q.toLowerCase())))miss("Deadline","What is the exact deadline (a date)?","1");
+
  const BG=find(/(?:₹|rs\.?|inr|\$|usd|€)\s?\d[\d,]*k?|\b\d[\d,]*\s?(?:rupees|dollars|usd|inr)\b/gi,t);
  BG.forEach(m=>ok("Budget: "+m.q,m.q,m.i));
  if(!BG.length&&!VG.some(m=>/cheap|affordable/i.test(m.q)))miss("Budget","What is your budget for this project?","2");
- const CT=find(/\b(?:i|we|you|client)\s+(?:will|can|shall)?\s*(?:provide|supply|send|write|share)\s+(?:the\s+|all\s+)?(?:content|text|copy|images|photos|logo|material)(?:\s+(?:and|&)\s+(?:the\s+)?(?:content|text|copy|images|photos|logo))?/gi,t);
+
+ const CT=find(/\b(?:i|we|you|client)\s+(?:will|can|shall)?\s*(?:provide|supply|send|share)\s+(?:the\s+|all\s+)?(?:content|text|copy|images|photos|logo|material)(?:\s+(?:and|&)\s+(?:the\s+)?(?:content|text|copy|images|photos|logo))?/gi,t);
  CT.forEach(m=>ok("Content: "+m.q,m.q,m.i));
  if(!CT.length)miss("Who provides the content (text, images, logo)","Who will provide the text, images and logo, and by when?","1");
+
  const RV=find(/\b(?:\d+|one|two|three|four|five)\s+(?:rounds?\s+of\s+)?(?:revisions?|changes|edits)\b/gi,t);
  RV.forEach(m=>ok("Revisions: "+m.q,m.q,m.i));
  if(!RV.length)miss("Number of revision rounds","How many rounds of revisions are included?","2");
+
  const DN=find(/\b(?:done when|definition of done|acceptance criteria|sign-?off|approved by|considered complete)\b/gi,t);
  DN.forEach(m=>ok("Definition of done: "+m.q,m.q,m.i));
  if(!DN.length)miss("Definition of done","What must be true for you to consider the project finished?","1");
- const HS=find(/\b(hosting|domain|deployment)\b/gi,t);HS.forEach(m=>ok("Hosting: "+m.q.toLowerCase(),m.q,m.i));
+
+ const HS=find(/\b(hosting|domain|deployment)\b/gi,t);
+ HS.forEach(m=>ok("Hosting: "+m.q.toLowerCase(),m.q,m.i));
  if(isWeb&&!HS.length)miss("Hosting and domain","Do you already have hosting and a domain, or should I arrange them?","3");
- return{items,ranges,qs,risks:riskFlags(t)};
+
+ return{items,ranges,qs,risks:riskFlags(t).concat(conflictFlags(t))};
 }
+
 function build(t,a){
  const get=p=>a.items.filter(x=>x.label==="Confirmed"&&x.item.startsWith(p+": ")).map(x=>x.item.slice(p.length+2)).join(", ")||"To be confirmed";
  const brief='PROJECT BRIEF (draft, confirmed details only)\n\nOriginal request:\n"'+t.trim()+'"\n\n'+
-  "Deliverable: "+get("Deliverable")+"\nPages: "+get("Pages")+"\nFeatures: "+get("Feature")+"\nTechnology: "+get("Technology")+
-  "\nDeadline: "+get("Deadline")+"\nBudget: "+get("Budget")+"\nContent provided by: "+get("Content")+"\nRevisions: "+get("Revisions")+
-  "\nDefinition of done: "+get("Definition of done")+'\n\nAnything marked "To be confirmed" needs the client\'s answer before work starts.';
+ "Deliverable: "+get("Deliverable")+"\nPages: "+get("Pages")+"\nFeatures: "+get("Feature")+"\nTechnology: "+get("Technology")+
+ "\nDeadline: "+get("Deadline")+"\nBudget: "+get("Budget")+"\nContent provided by: "+get("Content")+"\nRevisions: "+get("Revisions")+
+ "\nDefinition of done: "+get("Definition of done")+'\n\nAnything marked "To be confirmed" needs the client\'s answer before work starts.';
  const check=a.items.filter(x=>/^(Deliverable|Feature)/.test(x.item)&&x.label==="Confirmed").map(x=>"[ ] "+x.item)
   .concat(a.items.filter(x=>x.label==="Missing").map(x=>"[ ] To confirm: "+x.item))
   .concat(a.items.filter(x=>x.label==="Unclear").map(x=>"[ ] Clarify: "+x.item)).join("\n");
- const seen=new Set(),q=a.qs.slice().sort((x,y)=>x[0]-y[0]).map(x=>x[1]).filter(s=>!seen.has(s)&&seen.add(s));
+ const seen=new Set();
+ const q=a.qs.slice().sort((x,y)=>x[0]-y[0]).map(x=>x[1]).filter(s=>!seen.has(s)&&seen.add(s));
  const ques=q.length?"Hi! Before I start, I have a few quick questions:\n\n"+q.map((s,i)=>(i+1)+". "+s).join("\n")+"\n\nThanks!":"No open questions found. Please re-read the request to be sure.";
  const done=KEYS.filter(k=>a.items.some(x=>x.label==="Confirmed"&&x.item.startsWith(k+":"))).length;
  return{brief,check,ques,done};
 }
-function mark(t,r){r.sort((a,b)=>a[0]-b[0]);let o="",p=0;for(const[s,e,c]of r){if(s<p)continue;o+=esc(t.slice(p,s))+'<mark class="'+c+'">'+esc(t.slice(s,e))+"</mark>";p=e}return o+esc(t.slice(p))}
-//UI
-if(typeof document!=="undefined"){
-const $=id=>document.getElementById(id);
-function show(t,a,src){
- const b=build(t,a);$("src").textContent=src;
- $("orig").innerHTML=mark(t,a.ranges);
- $("risk").innerHTML=a.risks.map(x=>'<div class="c"><b>"'+esc(x.q)+'"</b><div class="r">'+esc(x.reason)+"</div></div>").join("")||'<p class="r">No risky phrases found.</p>';
- for(const[l,id]of[["Confirmed","fC"],["Unclear","fU"],["Missing","fM"]])
-  $(id).innerHTML=a.items.filter(x=>x.label===l).map(x=>'<div class="c"><b>'+esc(x.item)+"</b>"+(x.q?'<div class="q">Quote: "'+esc(x.q)+'"</div>':"")+(x.reason?'<div class="r">'+esc(x.reason)+"</div>":"")+"</div>").join("")||'<p class="r">None found.</p>';
- $("rtxt").textContent=b.done+" of "+KEYS.length+" key decisions are confirmed.";
- $("bar").style.width=(b.done/KEYS.length*100)+"%";
- $("brief").value=b.brief;$("check").value=b.check;$("ques").value=b.ques;
- $("res").style.display="block";
+
+function mark(t,r){
+ r.sort((a,b)=>a[0]-b[0]);
+ let o="",p=0;
+ for(const[s,e,c]of r){
+  if(s<p)continue;
+  o+=esc(t.slice(p,s))+'<mark class="'+c+'">'+esc(t.slice(s,e))+"</mark>";
+  p=e;
+ }
+ return o+esc(t.slice(p));
 }
-$("go").onclick=async()=>{
- const t=$("inp").value;if(!t.trim()){$("inp").focus();return}
- show(t,analyse(t),"Keyword mode result shown instantly. Checking with AI...");
- $("res").scrollIntoView({behavior:"smooth"});
- try{
-  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),60000);
-  const r=await fetch("/api/analyse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t}),signal:ctl.signal});
-  clearTimeout(to);if(!r.ok)throw new Error("bad");
-  const d=await r.json();if($("inp").value!==t)return;
-  show(t,fromAI(t,d),"AI-assisted result. Items that failed the quote check: "+d.rejected+" (removed or marked Unclear).");
- }catch(e){$("src").textContent="Keyword mode (AI is unavailable right now)."}
-};
-$("smp").onclick=()=>{$("inp").value="Hi, I need a modern website for my bakery, simple and clean, with a contact form and online ordering. Please do it ASAP, budget around Rs 15000. I will provide the logo and photos.";};
-$("clr").onclick=()=>{$("inp").value="";$("res").style.display="none";$("orig").textContent="The original wording appears here after you review a request."};
-document.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{
- const el=$(b.dataset.c);try{await navigator.clipboard.writeText(el.value)}catch(e){el.select();document.execCommand("copy")}
- $("msg").textContent="Copied.";setTimeout(()=>$("msg").textContent="",1500)});
+
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ function show(t,a,src){
+  const b=build(t,a);
+  $("src").textContent=src;
+  $("orig").innerHTML=mark(t,a.ranges);
+  $("risk").innerHTML=a.risks.map(x=>'<div class="c"><b>"'+esc(x.q)+'"</b><div class="r">'+esc(x.reason)+"</div></div>").join("")||'<p class="r">No risky phrases or conflicts found.</p>';
+  for(const[l,id]of[["Confirmed","fC"],["Unclear","fU"],["Missing","fM"]]){
+   $(id).innerHTML=a.items.filter(x=>x.label===l).map(x=>'<div class="c"><b>'+esc(x.item)+"</b>"+(x.q?'<div class="q">Quote: "'+esc(x.q)+'"</div>':"")+(x.reason?'<div class="r">'+esc(x.reason)+"</div>":"")+"</div>").join("")||'<p class="r">None found.</p>';
+  }
+  $("rtxt").textContent=b.done+" of "+KEYS.length+" key decisions are confirmed.";
+  $("bar").style.width=(b.done/KEYS.length*100)+"%";
+  $("brief").value=b.brief;
+  $("check").value=b.check;
+  $("ques").value=b.ques;
+  $("res").style.display="block";
+ }
+
+ $("go").onclick=async()=>{
+  const t=$("inp").value;
+  if(!t.trim()){$("inp").focus();return}
+  show(t,analyse(t),"Keyword mode result shown instantly. Checking with AI...");
+  $("res").scrollIntoView({behavior:"smooth"});
+  try{
+   const ctl=new AbortController();
+   const to=setTimeout(()=>ctl.abort(),120000);
+   const r=await fetch("/api/analyse",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({text:t}),
+    signal:ctl.signal
+   });
+   clearTimeout(to);
+   if(!r.ok)throw new Error("bad");
+   const d=await r.json();
+   if($("inp").value!==t)return;
+   show(t,fromAI(t,d),"AI-assisted result. Items that failed the quote check: "+d.rejected+" (removed or marked Unclear).");
+  }catch(e){
+  console.error("AI step failed:", e);
+   $("src").textContent="Keyword mode (AI is unavailable right now).";
+  }
+ };
+
+ $("smp").onclick=()=>{
+  $("inp").value="Hi, I need a modern website for my bakery, simple and clean, with a contact form and online ordering. Please do it ASAP, budget around Rs 15000. I will provide the logo and photos.";
+ };
+ $("clr").onclick=()=>{
+  $("inp").value="";
+  $("res").style.display="none";
+  $("orig").textContent="The original wording appears here after analysis.";
+ };
+ document.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{
+  const el=$(b.dataset.c);
+  try{await navigator.clipboard.writeText(el.value)}
+  catch(e){el.select();document.execCommand("copy")}
+  $("msg").textContent="Copied.";
+  setTimeout(()=>$("msg").textContent="",1500);
+ });
 }
 </script>
 </body>
