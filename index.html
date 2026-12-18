@@ -160,9 +160,15 @@ main{padding:28px 15px 45px}h1{font-size:29px}.sub{font-size:15px}
     <h2>Questions for the client</h2>
     <p class="card-description">Clarification questions arranged by importance.</p>
     <textarea id="ques"></textarea>
-    <div class="row"><button data-c="ques">Copy questions</button><span id="msg" role="status"></span></div>
+    <div class="row"><button data-c="ques">Copy questions</button>
+      <button id="saveProject">Save Project</button><span id="msg" role="status"></span><button id="exportPDF">Export PDF</button></div>
   </section>
 </div>
+<section class="output-card">
+  <h2>Saved Projects</h2>
+  <p class="card-description">Your previously saved project briefs.</p>
+  <div id="savedProjects"></div>
+</section>
 </main>
 
 <script>
@@ -610,7 +616,162 @@ if(typeof document!=="undefined"){
   $("res").style.display="none";
   $("orig").textContent="The original wording appears here after analysis.";
  };
- document.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{
+ $("saveProject").onclick=()=>{
+  const project={
+    id:Date.now(),
+    title:$("inp").value.trim().slice(0,70),
+    request:$("inp").value,
+    brief:$("brief").value,
+    checklist:$("check").value,
+    questions:$("ques").value,
+    savedAt:new Date().toLocaleString()
+  };
+
+  try{
+    const saved=JSON.parse(localStorage.getItem("briefReadyProjects")||"[]");
+    saved.push(project);
+    localStorage.setItem("briefReadyProjects",JSON.stringify(saved));
+    displaySavedProjects();
+    $("msg").textContent="Project saved successfully!";
+  }catch(e){
+    $("msg").textContent="Unable to save. Browser storage may be full.";
+  }
+};
+$("exportPDF").onclick=()=>{
+  const request=$("inp").value;
+  const brief=$("brief").value;
+  const checklist=$("check").value;
+  const questions=$("ques").value;
+
+  if(!brief.trim()){
+    alert("Please analyze a project before exporting.");
+    return;
+  }
+
+  const printWindow=window.open("","_blank");
+
+  if(!printWindow){
+    alert("Please allow pop-ups to export your PDF.");
+    return;
+  }
+
+  const escapeHTML=(text)=>{
+    return text.replace(/[&<>"']/g,char=>({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[char]);
+  };
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>BriefReady Project Report</title>
+      <style>
+        body{
+          font-family:Arial,sans-serif;
+          padding:35px;
+          color:#1b2a41;
+          line-height:1.6;
+        }
+        h1{color:#1b2a41;}
+        h2{
+          border-bottom:1px solid #ddd;
+          padding-bottom:8px;
+          margin-top:25px;
+        }
+        pre{
+          white-space:pre-wrap;
+          font-family:Arial,sans-serif;
+          background:#f4f6f9;
+          padding:15px;
+          border-radius:8px;
+        }
+        @media print{
+          body{padding:15px;}
+        }
+      </style>
+    </head>
+    <body>
+      <h1>BriefReady</h1>
+      <p>Project Requirement Report</p>
+
+      <h2>Original Request</h2>
+      <pre>${escapeHTML(request)}</pre>
+
+      <h2>Project Brief</h2>
+      <pre>${escapeHTML(brief)}</pre>
+
+      <h2>Deliverables Checklist</h2>
+      <pre>${escapeHTML(checklist)}</pre>
+
+      <h2>Client Clarification Questions</h2>
+      <pre>${escapeHTML(questions)}</pre>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+  printWindow.onload=()=>{
+    printWindow.print();
+  };
+};
+function displaySavedProjects(){
+  const container=$("savedProjects");
+  const saved=JSON.parse(localStorage.getItem("briefReadyProjects")||"[]");
+
+  container.innerHTML="";
+
+  if(!saved.length){
+    container.textContent="No saved projects yet.";
+    return;
+  }
+
+  saved.forEach((project,index)=>{
+    const item=document.createElement("div");
+    item.className="c";
+
+    const title=document.createElement("b");
+    title.textContent=project.title||"Untitled project";
+
+    const date=document.createElement("p");
+    date.textContent=project.savedAt||"";
+
+    const reopen=document.createElement("button");
+    reopen.textContent="Reopen";
+    reopen.type="button";
+
+    reopen.onclick=()=>{
+      $("inp").value=project.request||"";
+      $("brief").value=project.brief||"";
+      $("check").value=project.checklist||"";
+      $("ques").value=project.questions||"";
+      $("res").style.display="block";
+      $("res").scrollIntoView({behavior:"smooth"});
+    };
+
+    const remove=document.createElement("button");
+    remove.textContent="Delete";
+    remove.type="button";
+
+    remove.onclick=()=>{
+      if(confirm("Delete this saved project?")){
+        saved.splice(index,1);
+        localStorage.setItem("briefReadyProjects",JSON.stringify(saved));
+        displaySavedProjects();
+      }
+    };
+
+    item.append(title,date,reopen,remove);
+    container.appendChild(item);
+  });
+}
+
+displaySavedProjects(); 
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{
   const el=$(b.dataset.c);
   try{await navigator.clipboard.writeText(el.value)}
   catch(e){el.select();document.execCommand("copy")}
